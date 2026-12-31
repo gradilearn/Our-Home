@@ -1,0 +1,151 @@
+# Laporan aset
+
+137 PNG diekstrak. Sumber 1536x1024 tanpa alpha; transparansi dibuat dari motif kotak-kotak.
+
+| Aset | Kategori | Ukuran | Piksel transparan | Menyentuh batas potong |
+|---|---|---|---|---|
+| house | environment | 344x248 | 16% | LTRB |
+| room_cream | backgrounds | 183x178 | 0% | LRB |
+| room_pink | backgrounds | 180x178 | 0% | LRB |
+| room_kitchen | backgrounds | 179x179 | 1% | LTRB |
+| room_bathroom | backgrounds | 170x178 | 0% | LRB |
+| room_garage | backgrounds | 163x178 | 2% | LRB |
+| flower_arch | environment | 131x118 | 46% | TB |
+| fence_white | environment | 83x58 | 13% | RB |
+| fence_wood | environment | 119x48 | 11% | R |
+| swing | environment | 85x81 | 9% | RB |
+| potted_palm | plants | 49x65 | 36% | RB |
+| doghouse | environment | 74x76 | 26% | LRB |
+| greenhouse | environment | 103x95 | 21% | B |
+| sofa | furniture | 164x76 | 9% | R |
+| armchair | furniture | 73x76 | 16% | LR |
+| coffee_table | furniture | 100x77 | 30% | R |
+| tv_stand | furniture | 114x78 | 7% | LTR |
+| bookshelf | furniture | 70x79 | 6% | LTR |
+| floor_lamp | furniture | 41x86 | 55% | TRB |
+| side_table | furniture | 52x86 | 14% | TB |
+| rug_pink | furniture | 104x58 | 8% | RB |
+| dining_set | furniture | 123x86 | 10% | TB |
+| bed_blue | furniture | 102x86 | 10% | TRB |
+| nightstand_lamp | furniture | 38x75 | 30% | LTR |
+| wardrobe | furniture | 64x86 | 4% | LTRB |
+| dresser | furniture | 61x86 | 12% | TRB |
+| desk | furniture | 93x86 | 16% | TRB |
+| wall_shelves | furniture | 90x76 | 34% | LRB |
+| photo_frames | furniture | 63x35 | 6% | RB |
+| wall_clock | furniture | 35x36 | 21% | B |
+| spice_shelf | furniture | 43x56 | 25% | R |
+| kitchen_counter | furniture | 200x131 | 14% | LRB |
+| fridge | furniture | 61x121 | 3% | LRB |
+| shower | furniture | 86x132 | 3% | TB |
+| stove | furniture | 79x84 | 6% | LTRB |
+| range_hood | furniture | 70x39 | 31% | - |
+| small_appliances | furniture | 90x111 | 29% | B |
+| bath_shelf | furniture | 43x45 | 12% | B |
+| towel_bar | furniture | 47x36 | 23% | - |
+| hand_towel | furniture | 32x40 | 8% | RB |
+| wall_shelf | furniture | 59x31 | 20% | R |
+| sink | furniture | 56x70 | 45% | R |
+| toilet | furniture | 47x72 | 15% | B |
+| bathtub | furniture | 123x60 | 12% | B |
+| washer | furniture | 55x61 | 11% | RB |
+| laundry_basket | furniture | 43x46 | 16% | B |
+| ironing_board | furniture | 68x54 | 48% | R |
+| drawer_chest | furniture | 92x108 | 16% | LTRB |
+| vanity | furniture | 59x106 | 10% | TR |
+| frame_shelf | furniture | 90x30 | 8% | TRB |
+| bin_pink | furniture | 41x48 | 16% | B |
+| storage_box | furniture | 60x49 | 7% | RB |
+| curtain_pink | furniture | 51x79 | 10% | RB |
+| curtain_blue | furniture | 54x79 | 11% | LRB |
+| curtain_pink2 | furniture | 37x79 | 12% | LB |
+| window | furniture | 76x73 | 0% | RB |
+| potted_fern | plants | 44x52 | 34% | TRB |
+| bush_small | plants | 43x40 | 26% | RB |
+| desk_lamp | furniture | 19x37 | 30% | B |
+| monitor | furniture | 79x57 | 11% | B |
+| cushion | furniture | 60x35 | 15% | RB |
+| pet_bed | furniture | 55x34 | 32% | B |
+| pet_bowl | furniture | 64x30 | 26% | B |
+| alex_front | characters | 73x129 | 35% | R |
+| alex_side | characters | 60x124 | 39% | - |
+| alex_back | characters | 64x128 | 35% | - |
+| alex_side2 | characters | 64x125 | 36% | R |
+| alex_front2 | characters | 62x127 | 34% | - |
+| alex_front3 | characters | 68x128 | 33% | - |
+| maya_front | characters | 72x124 | 35% | LR |
+| maya_side | characters | 60x125 | 35% | - |
+| maya_back | characters | 65x127 | 32% | - |
+| maya_front2 | characters | 65x124 | 33% | - |
+| maya_side2 | characters | 57x118 | 36% | - |
+| maya_happy | characters | 78x126 | 35% | - |
+| maya_side3 | characters | 67x123 | 36% | - |
+| maya_sit | characters | 80x98 | 25% | RB |
+| emote_heart | ui | 59x51 | 20% | TR |
+| emote_music | ui | 55x49 | 23% | TR |
+| emote_exclaim | ui | 50x50 | 21% | T |
+| emote_question | ui | 51x50 | 21% | T |
+| icon_heart | ui | 41x34 | 22% | - |
+| icon_star | ui | 35x34 | 38% | - |
+| icon_drop | ui | 23x34 | 30% | - |
+| icon_anger | ui | 31x31 | 38% | - |
+| cow | animals | 150x102 | 34% | B |
+| hen | animals | 75x94 | 45% | B |
+| rooster | animals | 87x87 | 40% | R |
+| duck | animals | 70x87 | 39% | - |
+| duckling | animals | 54x99 | 55% | T |
+| sheep | animals | 100x95 | 33% | RB |
+| goat | animals | 100x102 | 43% | - |
+| pig | animals | 89x86 | 33% | R |
+| dog | animals | 112x86 | 32% | RB |
+| cat_orange | animals | 91x80 | 25% | RB |
+| cat_grey | animals | 107x105 | 53% | B |
+| rabbit | animals | 61x80 | 27% | - |
+| tree_green | plants | 104x127 | 32% | RB |
+| tree_sakura | plants | 143x128 | 25% | TRB |
+| apple_tree | plants | 104x104 | 31% | T |
+| orange_tree | plants | 99x113 | 37% | TR |
+| bush_flower | plants | 93x73 | 22% | B |
+| bush_pink | plants | 88x66 | 22% | R |
+| herbs | plants | 72x71 | 25% | L |
+| flowers_yellow | plants | 52x65 | 27% | - |
+| sunflower | plants | 45x69 | 35% | L |
+| tulips | plants | 59x63 | 33% | RB |
+| hydrangea | plants | 81x74 | 26% | B |
+| crop_tomato | plants | 91x79 | 18% | R |
+| crop_carrot | plants | 90x78 | 23% | R |
+| crop_onion | plants | 93x71 | 17% | L |
+| crop_corn | plants | 90x73 | 22% | LRB |
+| crop_strawberry | plants | 92x72 | 21% | B |
+| pond | environment | 252x132 | 29% | TRB |
+| well | environment | 93x128 | 20% | - |
+| sign | environment | 63x91 | 44% | - |
+| street_lamp | environment | 42x126 | 50% | - |
+| bench | environment | 104x71 | 21% | - |
+| fence_picket | environment | 90x62 | 25% | - |
+| rocks | environment | 76x79 | 32% | - |
+| stepping_stones | environment | 64x84 | 37% | - |
+| mailbox | environment | 50x96 | 45% | - |
+| scarecrow | environment | 65x93 | 48% | - |
+| wheelbarrow | environment | 77x71 | 46% | R |
+| watering_can | environment | 49x53 | 34% | R |
+| rake | environment | 60x98 | 74% | - |
+| shovel | environment | 54x99 | 69% | - |
+| ui_home | ui | 52x44 | 6% | LTRB |
+| ui_bag | ui | 47x44 | 5% | LTB |
+| ui_gift | ui | 44x44 | 4% | LTB |
+| ui_cart | ui | 45x44 | 5% | LTB |
+| ui_settings | ui | 51x42 | 3% | RB |
+| ui_help | ui | 47x43 | 5% | LTB |
+| ui_star | ui | 44x43 | 4% | LTB |
+| ui_coin | ui | 45x43 | 4% | LTB |
+| ui_refresh | ui | 58x44 | 6% | LTRB |
+| ui_confirm_cancel | ui | 121x41 | 4% | B |
+
+## Masih perlu dibuat
+- Frame animasi jalan (atlas hanya berisi pose diam per arah), serta duduk untuk Alex, pelukan, lambaian, pegangan tangan.
+- Animasi jalan dan idle hewan.
+- Tahap tumbuh tanaman (benih, tunas, tumbuh); yang ada hanya tahap panen.
+- Sayur kentang, labu, dan selada tersendiri.
+- Latar ruangan resolusi tinggi (yang ada sekitar 180x175 px, buram jika diperbesar), kamar tidur, ruang kerja, gudang, laundry, balkon.
+- Latar luar (rumput, jalan setapak), kandang ayam, cuaca, pencahayaan malam, audio.
