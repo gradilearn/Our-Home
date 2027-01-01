@@ -28,6 +28,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .item{position:absolute;touch-action:none;cursor:grab;transform:translate(-50%,-100%)}
 .item img{width:100%;display:block;filter:drop-shadow(0 10px 8px #5a321a55)}
 #ring{border:4px dashed #8fdcff;border-radius:50%;pointer-events:none;display:none;z-index:1}
+.grid-layer{position:absolute;pointer-events:none;display:none;z-index:0;background-image:linear-gradient(to right,#287e8c55 1px,transparent 1px),linear-gradient(to bottom,#287e8c55 1px,transparent 1px);background-size:40px 40px}
+#floorGrid{left:220px;top:430px;width:900px;height:210px;border:1px solid #287e8c55}
+#wallGrid{left:220px;top:100px;width:900px;height:330px;border:1px solid #a45d3c66;background-image:linear-gradient(to right,#a45d3c55 1px,transparent 1px),linear-gradient(to bottom,#a45d3c55 1px,transparent 1px)}
+.grid-on .grid-layer{display:block}
+#rotate{position:absolute;left:1170px;top:500px;z-index:885;display:none;border:0;border-radius:24px;background:#3d9c98;color:#fff;padding:12px 16px;font-weight:700;box-shadow:0 4px 10px #0003}
 .act{width:58px;height:58px;border-radius:50%;border:4px solid #fff;color:#fff;font-size:30px;display:none;z-index:880;box-shadow:0 5px 10px #0005}
 #ok{background:#4cbb4a}#no{background:#e4524c}
 #toast{left:50%;top:90px;transform:translateX(-50%);background:#6b4226;color:#fff;padding:10px 22px;border-radius:30px;display:none;z-index:950}
@@ -36,7 +41,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 </style></head><body>
 <div id="stage">
 <img id="room" style="left:0;top:20px;width:1344px">
-<div id="layer" style="position:static"></div>
+<div id="floorGrid" class="grid-layer"></div><div id="wallGrid" class="grid-layer"></div><div id="layer" style="position:static"></div>
 <div id="ring"></div>
 <div class="pill" style="left:30px;width:360px;background:#3d9c98;color:#fff">🏠 Level 5 - Cozy Living Room</div>
 <div class="pill" style="left:540px;width:260px;overflow:hidden"><i id="fill" style="position:absolute;left:6px;top:6px;bottom:6px;border-radius:30px;background:#f4ab3a"></i><span id="pct" style="position:relative"></span></div>
@@ -48,7 +53,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 <div class="side" id="tasks"><h3>📋 Tasks</h3><p id="t1"></p><p id="t2"></p><button id="done">Finish Room</button></div>
 <img id="hero">
 <div class="side" id="dock"></div>
-<button class="act" id="ok">✓</button><button class="act" id="no">✕</button>
+<button class="act" id="ok">✓</button><button class="act" id="no">✕</button><button id="rotate" type="button">↻ 90°</button>
 <div id="toast"></div>
 </div>
 <div id="rot">🔄 Putar HP ke posisi horizontal</div>
@@ -57,6 +62,15 @@ const A={"table": "data:image/webp;base64,UklGRhR4AABXRUJQVlA4WAoAAAAQAAAABwIA0A
 // id: [nama, kategori, lebar, harga]
 const CAT={table:['Vintage Coffee Table','meja',230,300],chair:['Retro Armchair','sofa',190,450],sofa:['Coral Sofa','sofa',430,900],plant:['Tall Monstera','tanaman',160,150],rug:['Boho Area Rug','karpet',420,250],shelf:['Curved Arch Bookshelf','meja',160,600],lamp:['Macaron Floor Lamp','lampu',110,200]};
 const RAIL={semua:'🏠',sofa:'🛋️',meja:'🪑',tanaman:'🪴',lampu:'💡',karpet:'🟫'};
+const CELL=40,WALL_ITEMS=new Set(['shelf']);
+const footprint=it=>{const w=CAT[it.k][2],h=Math.round(w*.62);return it.rotation%180?{w:h,h:w}:{w,h}};
+const surface=it=>WALL_ITEMS.has(it.k)?'wall':'floor';
+const snap=n=>Math.round(n/CELL)*CELL;
+const valid=(it,index)=>{const p=footprint(it),wall=surface(it)==='wall';
+ const b=wall?{x0:240,x1:1100,y0:120,y1:410}:{x0:240,x1:1100,y0:450,y1:620};
+ if(it.x-p.w/2<b.x0||it.x+p.w/2>b.x1||it.y-p.h<b.y0||it.y>b.y1)return false;
+ return !S.items.some((o,j)=>{if(j===index||surface(o)!==surface(it))return false;const q=footprint(o);return Math.abs(it.x-o.x)<(p.w+q.w)/2&&Math.abs(it.y-o.y)<(p.h+q.h)/2});
+};
 let S={coin:12450,items:[]},sel=null,backup=null,cat='semua';
 try{S=JSON.parse(localStorage.dekor)||S}catch(e){}
 const save=()=>{try{localStorage.dekor=JSON.stringify(S)}catch(e){}};
@@ -65,13 +79,14 @@ function fit(){scale=Math.min(innerWidth/1344,innerHeight/756);$('stage').style.
 addEventListener('resize',fit);fit();
 $('room').src=A.room;$('hero').src=A.hero;
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e.t);e.t=setTimeout(()=>e.style.display='none',1800)}
-function place(el,it){el.style.left=it.x+'px';el.style.top=it.y+'px';el.style.width=CAT[it.k][2]+'px';el.style.zIndex=it.k==='rug'?2:Math.round(it.y)}
+function place(el,it){el.style.left=it.x+'px';el.style.top=it.y+'px';el.style.width=CAT[it.k][2]+'px';el.style.zIndex=it.k==='rug'?2:Math.round(it.y);el.style.transform='translate(-50%,-100%) rotate('+(it.rotation||0)+'deg')}
 function ui(){
   const el=sel!==null&&$('layer').children[sel],r=$('ring'),it=el&&S.items[sel];
   r.style.display=$('ok').style.display=$('no').style.display=el?'block':'none';
+  $('stage').classList.toggle('grid-on',!!el);$('rotate').style.display=el?'block':'none';
   if(!el)return;
-  const w=CAT[it.k][2];
-  Object.assign(r.style,{left:it.x-w*.55+'px',top:it.y-w*.3+'px',width:w*1.1+'px',height:w*.4+'px'});
+  const p=footprint(it),w=p.w;
+  Object.assign(r.style,{left:it.x-w*.55+'px',top:it.y-p.h*.55+'px',width:w*1.1+'px',height:p.h*1.1+'px'});
   const top=Math.max(90,it.y-el.offsetHeight-66);
   Object.assign($('ok').style,{left:it.x-66+'px',top:top+'px'});
   Object.assign($('no').style,{left:it.x+8+'px',top:top+'px'});
@@ -84,8 +99,8 @@ function draw(){
       if(sel===null){sel=i;backup={...it}}
       d.setPointerCapture(e.pointerId);
       const sx=e.clientX,sy=e.clientY,ox=it.x,oy=it.y;
-      d.onpointermove=v=>{it.x=Math.max(220,Math.min(1120,ox+(v.clientX-sx)/scale));it.y=Math.max(430,Math.min(640,oy+(v.clientY-sy)/scale));place(d,it);ui()};
-      d.onpointerup=d.onpointercancel=()=>d.onpointermove=null;
+      d.onpointermove=v=>{it.x=snap(Math.max(240,Math.min(1100,ox+(v.clientX-sx)/scale)));it.y=snap(Math.max(120,Math.min(620,oy+(v.clientY-sy)/scale)));place(d,it);ui()};
+      d.onpointerup=d.onpointercancel=()=>{d.onpointermove=null;if(!valid(it,i)){Object.assign(it,backup);toast('Posisi bertabrakan atau di luar area grid')}ui()};
       ui();
     };
     return d;
@@ -101,13 +116,14 @@ function draw(){
     b.onclick=()=>{
       if(sel!==null)return toast('Tekan ✓ atau ✕ dulu');
       if(S.coin<c[3])return toast('Koin kurang');
-      S.items.push({k,x:670,y:580});sel=S.items.length-1;backup=null;draw();
+      const it={k,x:surface({k})==='wall'?660:680,y:surface({k})==='wall'?300:580,rotation:0};if(!valid(it,-1))return toast('Tidak ada ruang kosong di grid');S.items.push(it);sel=S.items.length-1;backup=null;draw();
     };
     return b;
   }));
   ui();
 }
-$('ok').onclick=()=>{if(!backup)S.coin-=CAT[S.items[sel].k][3];sel=null;save();draw()};
+$('ok').onclick=()=>{if(!valid(S.items[sel],sel)){toast('Pilih sel grid yang kosong');return}if(!backup)S.coin-=CAT[S.items[sel].k][3];sel=null;save();draw()};
+$('rotate').onclick=()=>{if(sel===null)return;const it=S.items[sel],old=it.rotation||0;it.rotation=(old+90)%360;if(!valid(it,sel)){it.rotation=old;toast('Tidak muat setelah diputar')}else{place($('layer').children[sel],it);ui()}};
 // ✕ pada barang baru = batal; pada barang lama = jual setengah harga
 $('no').onclick=()=>{const it=S.items[sel];if(backup){S.coin+=CAT[it.k][3]/2|0;toast('Dijual setengah harga')}S.items.splice(sel,1);sel=null;save();draw()};
 $('done').onclick=()=>toast($('t1').textContent[0]==='✅'&&$('t2').textContent[0]==='✅'?'🎉 Ruangan selesai!':'Selesaikan semua tugas dulu');
