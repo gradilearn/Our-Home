@@ -95,7 +95,7 @@ export class LivingRoom extends Phaser.Scene {
       this.tweens.add({ targets: mote, y: mote.y - 12 - (i % 4) * 5, alpha: 0.08, duration: 2400 + i * 170, yoyo: true, repeat: -1, delay: i * 190 });
     }
     const cam = this.cameras.main;
-    const fit = () => { const { width: w, height: h } = this.scale; cam.setZoom(w > h ? Math.min(w / 640, h / 500) : Math.min(w / 560, h / 640)).centerOn(400, 300); };
+    const fit = () => { const { width: w, height: h } = this.scale; const land = w > h; cam.setZoom(land ? Math.min(w / 620, h / 570) : Math.min(w / 560, h / 640)).centerOn(400, land ? 320 : 300); };
     fit();
     this.scale.on("resize", fit);
     this.events.once("destroy", () => this.scale.off("resize", fit));
@@ -126,7 +126,7 @@ export class LivingRoom extends Phaser.Scene {
   setMode(mode: Mode) {
     this.mode = mode;
     if (!this.hero) return;
-    if (!mode.decor) { this.selected = 0; this.cameras.main.centerOn(400, 300); }
+    if (!mode.decor) { this.selected = 0; this.cameras.main.centerOn(400, this.scale.width > this.scale.height ? 320 : 300); }
     this.move = { x: 0, y: 0 };
     this.grid.setVisible(mode.decor && mode.grid);
     this.draw();
