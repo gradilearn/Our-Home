@@ -46,7 +46,11 @@ button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
 
 /* ===== Mode horizontal di HP ===== */
 @media (orientation: landscape) and (max-height: 540px) {
-  .bottom-dock { position: fixed; right: max(6px, env(safe-area-inset-right)); top: 50%; transform: translateY(-50%); z-index: 15; flex-direction: column; width: 70px; margin: 0; }
+  .bottom-dock { position: fixed; right: max(6px, env(safe-area-inset-right)); bottom: 6px; z-index: 15; width: auto; margin: 0; gap: 6px; }
+  .bottom-dock .dock-button { width: 56px; min-height: 0; padding: 4px 2px; }
+  div:has(+ .bottom-dock) { display: none; }
+  .action-button:not(.w-full) { margin-bottom: 78px; }
+  .game-brand { transform: scale(.8); transform-origin: top left; }
   .editor-toolbar { position: fixed; left: 6px; right: 90px; bottom: 6px; top: auto; flex-direction: row; }
   .shop-panel { top: 8px !important; bottom: 8px !important; right: 84px !important; left: auto !important; width: 300px !important; max-height: none !important; }
   .settings-screen { justify-content: flex-start; overflow-y: auto; }
@@ -55,3 +59,10 @@ button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
 @media (orientation: portrait) and (pointer: coarse) and (max-width: 600px) {
   .game-shell::after { content: "🔄 Putar HP ke posisi horizontal"; position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; text-align: center; font-weight: 800; color: #654a36; background: #fff4df; }
 }
+
+/* ===== Gaya tombol ala game dekorasi kasual ===== */
+.hud-pill, .hud-icon, .game-brand { background: #fff1d6; border: 2px solid #fff; box-shadow: 0 3px 0 #c99a5b, 0 6px 12px rgba(60,35,10,.22); color: #7a3f1d; font-weight: 900; }
+.bottom-dock { background: transparent; border: 0; box-shadow: none; backdrop-filter: none; }
+.bottom-dock .dock-button, .action-button { background: linear-gradient(#a6e04a, #4fa617); border: 3px solid #fff6dc; border-radius: 16px; color: #fff; text-shadow: 0 1px 2px #2f6a0a; box-shadow: 0 4px 0 #357a0e, 0 7px 12px rgba(40,60,10,.3); }
+.bottom-dock .dock-button.selected { background: linear-gradient(#ffd75a, #f29a12); box-shadow: 0 4px 0 #b86a05; text-shadow: 0 1px 2px #8a4a00; }
+.bottom-dock .dock-button small { color: #fff; font-weight: 900; }
