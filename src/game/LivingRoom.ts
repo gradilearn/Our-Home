@@ -220,7 +220,8 @@ export class LivingRoom extends Phaser.Scene {
     const g = (kind === "wall" ? this.wallLayer : this.floorLayer)!;
     const c = (hex: string) => parseInt(hex.slice(1), 16);
     const [top, h] = kind === "wall" ? [30, 368] : [398, 262];
-    g.clear().fillStyle(c(look.color)).fillRect(-450, top, 1700, h);
+    const tint = kind === "wall" ? this.state.look.wallTint : this.state.look.floorTint;
+    g.clear().fillStyle(tint ?? c(look.color)).fillRect(-450, top, 1700, h);
     g.fillStyle(c(look.accent)).lineStyle(2, c(look.accent));
     if (look.pattern === "stripe") for (let x = -440; x < 1250; x += 36) g.fillRect(x, top, 10, h);
     if (look.pattern === "dot") for (let y = top + 20; y < top + h; y += 36) for (let x = -430; x < 1250; x += 36) g.fillCircle(x, y, 4);
@@ -242,6 +243,14 @@ export class LivingRoom extends Phaser.Scene {
     const item = this.state.items.find(i => i.id === this.selected);
     const art = this.boxes.find(b => b.getData("itemId") === this.selected)?.getByName("art") as Phaser.GameObjects.Image | undefined;
     if (item) art?.setTexture(textureOf(item.type, id)).clearTint();
+  }
+
+  setSurfaceTint(kind: "wall" | "floor", tint?: number) {
+    this.commit(s => {
+      if (kind === "wall") s.look.wallTint = tint;
+      else s.look.floorTint = tint;
+      this.paint(kind, kind === "wall" ? s.look.wallId : s.look.floorId);
+    });
   }
 
   previewTint(tint: number) {
