@@ -7,8 +7,9 @@ export default function DesignPanel({ state, scene }: { state: State; scene: Liv
   const [tab, setTab] = useState<Kind>("item");
   const [pick, setPick] = useState<string | null>(null);
   const [note, setNote] = useState("");
+  const [tintPick, setTintPick] = useState<number | null | undefined>(undefined);
   const item = state.items.find(i => i.id === state.selectedId);
-  useEffect(() => { setPick(null); setNote(""); if (item) setTab("item"); }, [state.selectedId]);
+  useEffect(() => { setPick(null); setNote(""); setTintPick(undefined); if (item) setTab("item"); }, [state.selectedId]);
   useEffect(() => () => scene.cancelPreview(), [scene]);
   const list = tab === "wall" ? WALLS : tab === "floor" ? FLOORS : item ? variantsOf(item.type) : [];
   const o = pick === null ? null : offer(state, tab, pick);
@@ -29,6 +30,29 @@ export default function DesignPanel({ state, scene }: { state: State; scene: Liv
           </button>;
         })}
       </div>
+      {tab === "item" && item && <section className="mt-3 border-t border-[#ead9c7] pt-3">
+        <div className="mb-2 flex items-center justify-between">
+          <b className="text-xs">Warna furnitur</b>
+          <span className="text-[10px] text-[#9b7d63]">Bisa untuk semua benda</span>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {[
+            ["Original", null], ["Ivory", 0xfff1dc], ["Blush", 0xf2b8c2],
+            ["Rose", 0xd98291], ["Sage", 0x9dbb91], ["Mint", 0xb9ded0],
+            ["Sky", 0x9dc9e8], ["Navy", 0x526b91], ["Lavender", 0xc5b3df],
+            ["Butter", 0xf2d47d], ["Walnut", 0x966b4d], ["Charcoal", 0x66636a]
+          ].map(([name, color]) => <button key={String(name)} title={String(name)}
+            aria-label={`Preview ${name}`}
+            className="h-7 w-7 rounded-full border-2 border-white shadow ring-1 ring-[#d9c8b5]"
+            style={{ backgroundColor: color === null ? "#fffaf1" : "#" + Number(color).toString(16).padStart(6, "0") }}
+            onClick={() => { setTintPick(color as number | null); if (color === null) scene.cancelPreview(); else scene.previewTint(color as number); }} />)}
+        </div>
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <span className="text-[10px] text-[#98765a]">Pilih warna lalu terapkan.</span>
+          <button className="action-button px-3 py-2 text-[11px]" disabled={tintPick === undefined}
+            onClick={() => { if (tintPick === null) scene.buyTint(0xffffff); else if (tintPick !== undefined) scene.buyTint(tintPick); setTintPick(undefined); }}>Terapkan warna</button>
+        </div>
+      </section>}
       {o && !o.current && <div className="sticky bottom-0 mt-2 flex gap-2 bg-[#fffaf1] py-1">
         <button className="action-button flex-1 disabled:opacity-40" disabled={!o.affordable} onClick={() => { if (scene.buy(tab, pick!)) { setNote("Desain terpasang ✓"); setPick(null); } }}>{!o.affordable ? "Koin kurang" : o.price ? `Beli ${o.price}` : "Pakai"}</button>
         <button className="category-chip" onClick={cancel}>Batal</button>
