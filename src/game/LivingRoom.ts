@@ -81,13 +81,13 @@ export class LivingRoom extends Phaser.Scene {
     glow.fillStyle(0xf6b77c, 0.10).fillEllipse(410, 505, 500, 145);
     // Warm wall trim and subtle ceiling/floor bounce light.
     const trim = this.add.graphics();
-    trim.lineStyle(5, 0xfff0d9, 0.28).lineBetween(130, 390, 670, 390);
-    trim.lineStyle(3, 0xb77d58, 0.12).lineBetween(130, 398, 670, 398);
+    trim.lineStyle(5, 0xfff0d9, 0.28).lineBetween(-450, 390, 1250, 390);
+    trim.lineStyle(3, 0xb77d58, 0.12).lineBetween(-450, 398, 1250, 398);
     trim.fillStyle(0xfff4df, 0.08).fillRoundedRect(145, 70, 510, 300, 16);
     this.ambience.add([glow, trim]);
     this.grid = this.add.graphics().setDepth(0.5).lineStyle(1, 0x9a7058, 0.22);
-    for (let x = 160; x <= 640; x += 20) this.grid.lineBetween(x, 400, x, 540);
-    for (let y = 400; y <= 540; y += 20) this.grid.lineBetween(160, y, 640, y);
+    for (let x = -400; x <= 1200; x += 20) this.grid.lineBetween(x, 400, x, 540);
+    for (let y = 400; y <= 540; y += 20) this.grid.lineBetween(-400, y, 1200, y);
     this.drawHero(400, 520);
     // Small floating dust motes make the room feel lived-in without obscuring gameplay.
     for (let i = 0; i < 9; i++) {
@@ -95,7 +95,7 @@ export class LivingRoom extends Phaser.Scene {
       this.tweens.add({ targets: mote, y: mote.y - 12 - (i % 4) * 5, alpha: 0.08, duration: 2400 + i * 170, yoyo: true, repeat: -1, delay: i * 190 });
     }
     const cam = this.cameras.main;
-    const fit = () => { const { width: w, height: h } = this.scale; const land = w > h; cam.setZoom(land ? Math.min(w / 620, h / 570) : Math.min(w / 560, h / 640)).centerOn(400, land ? 320 : 300); };
+    const fit = () => { const { width: w, height: h } = this.scale; const land = w > h; cam.setZoom(land ? Math.min(w / 800, h / 570) : Math.min(w / 560, h / 640)).centerOn(400, land ? 320 : 300); };
     fit();
     this.scale.on("resize", fit);
     this.events.once("destroy", () => this.scale.off("resize", fit));
@@ -152,7 +152,7 @@ export class LivingRoom extends Phaser.Scene {
       box.on("drag", (_: unknown, x: number, y: number) => {
         const snap = (v: number) => (this.mode.snap ? Math.round(v / 20) * 20 : v);
         moved = true;
-        box.setPosition(clamp(snap(x), 150, 650), clamp(snap(y), 100, 540));
+        box.setPosition(clamp(snap(x), -410, 1210), clamp(snap(y), 100, 540));
       });
       box.on("pointerup", () => this.time.delayedCall(0, () => {
         if (moved) this.commit(s => Object.assign(s.items.find(i => i.id === item.id)!, { x: box.x, y: box.y }));
@@ -215,16 +215,16 @@ export class LivingRoom extends Phaser.Scene {
     const look = list.find(x => x.id === id) ?? list[0];
     const g = (kind === "wall" ? this.wallLayer : this.floorLayer)!;
     const c = (hex: string) => parseInt(hex.slice(1), 16);
-    const [top, h] = kind === "wall" ? [30, 368] : [398, 180];
-    g.clear().fillStyle(c(look.color)).fillRect(110, top, 580, h);
+    const [top, h] = kind === "wall" ? [30, 368] : [398, 262];
+    g.clear().fillStyle(c(look.color)).fillRect(-450, top, 1700, h);
     g.fillStyle(c(look.accent)).lineStyle(2, c(look.accent));
-    if (look.pattern === "stripe") for (let x = 120; x < 690; x += 36) g.fillRect(x, top, 10, h);
-    if (look.pattern === "dot") for (let y = top + 20; y < top + h; y += 36) for (let x = 130; x < 690; x += 36) g.fillCircle(x, y, 4);
-    if (look.pattern === "panel") { g.fillRect(110, 290, 580, 108); for (let x = 130; x < 660; x += 90) g.lineStyle(3, c(look.color)).strokeRect(x, 305, 70, 78); }
-    if (look.pattern === "plank") for (let y = top, n = 0; y < top + h; y += 30, n++) { g.lineBetween(110, y, 690, y); for (let x = 150 + (n % 2) * 70; x < 690; x += 140) g.lineBetween(x, y, x, y + 30); }
-    if (look.pattern === "tile") for (let y = 0; y < 4; y++) for (let x = 0; x < 13; x++) if ((x + y) % 2) g.fillRect(110 + x * 45, top + y * 45, Math.min(45, 580 - x * 45), 45);
-    if (look.pattern === "marble") for (let i = 0; i < 14; i++) g.lineBetween(120 + (i * 97) % 520, top + (i * 41) % 130, 170 + (i * 97) % 520, top + 30 + (i * 41) % 130);
-    g.fillStyle(0xfffaf1).fillRect(110, 392, 580, 8);
+    if (look.pattern === "stripe") for (let x = -440; x < 1250; x += 36) g.fillRect(x, top, 10, h);
+    if (look.pattern === "dot") for (let y = top + 20; y < top + h; y += 36) for (let x = -430; x < 1250; x += 36) g.fillCircle(x, y, 4);
+    if (look.pattern === "panel") { g.fillRect(-450, 290, 1700, 108); for (let x = -430; x < 1170; x += 90) g.lineStyle(3, c(look.color)).strokeRect(x, 305, 70, 78); }
+    if (look.pattern === "plank") for (let y = top, n = 0; y < top + h; y += 30, n++) { g.lineBetween(-450, y, 1250, y); for (let x = -410 + (n % 2) * 70; x < 1250; x += 140) g.lineBetween(x, y, x, y + 30); }
+    if (look.pattern === "tile") for (let y = 0; y < 6; y++) for (let x = 0; x < 38; x++) if ((x + y) % 2) g.fillRect(-450 + x * 45, top + y * 45, Math.min(45, 1700 - x * 45), 45);
+    if (look.pattern === "marble") for (let i = 0; i < 44; i++) g.lineBetween(-440 + (i * 197) % 1620, top + (i * 41) % 130, -390 + (i * 197) % 1620, top + 30 + (i * 41) % 130);
+    g.fillStyle(0xfffaf1).fillRect(-450, 392, 1700, 8);
   }
 
   private cheer() {
@@ -302,7 +302,7 @@ export class LivingRoom extends Phaser.Scene {
       // furnitur yang sudah ditempati (mis. setelah duduk) tetap bisa ditinggalkan
       const inside = this.obstacles(h.x, h.y);
       const free = (px: number, py: number) => this.obstacles(px, py).every(id => inside.includes(id));
-      const nx = clamp(h.x + x * step, 160, 640);
+      const nx = clamp(h.x + x * step, -400, 1200);
       if (free(nx, h.y)) h.x = nx;
       const ny = clamp(h.y + y * step, 410, 545);
       if (free(h.x, ny)) h.y = ny;
