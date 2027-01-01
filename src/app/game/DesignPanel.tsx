@@ -53,6 +53,20 @@ export default function DesignPanel({ state, scene }: { state: State; scene: Liv
             onClick={() => { if (tintPick === null) scene.buyTint(0xffffff); else if (tintPick !== undefined) scene.buyTint(tintPick); setTintPick(undefined); }}>Terapkan warna</button>
         </div>
       </section>}
+      {(tab === "wall" || tab === "floor") && <section className="mt-3 border-t border-[#ead9c7] pt-3">
+        <b className="mb-2 block text-xs">Warna dasar {tab === "wall" ? "dinding" : "lantai"}</b>
+        <div className="flex flex-wrap gap-2">
+          {[
+            ["Default", undefined], ["Ivory", 0xfff1dc], ["Blush", 0xf2b8c2],
+            ["Sage", 0x9dbb91], ["Sky", 0x9dc9e8], ["Navy", 0x526b91],
+            ["Lavender", 0xc5b3df], ["Walnut", 0x966b4d], ["Charcoal", 0x66636a]
+          ].map(([name, color]) => <button key={String(name)} title={String(name)}
+            aria-label={String(name)}
+            className="h-7 w-7 rounded-full border-2 border-white shadow ring-1 ring-[#d9c8b5]"
+            style={{ backgroundColor: color === undefined ? "#fffaf1" : "#" + Number(color).toString(16).padStart(6, "0") }}
+            onClick={() => scene.setSurfaceTint(tab, color as number | undefined)} />)}
+        </div>
+      </section>}
       {o && !o.current && <div className="sticky bottom-0 mt-2 flex gap-2 bg-[#fffaf1] py-1">
         <button className="action-button flex-1 disabled:opacity-40" disabled={!o.affordable} onClick={() => { if (scene.buy(tab, pick!)) { setNote("Desain terpasang ✓"); setPick(null); } }}>{!o.affordable ? "Koin kurang" : o.price ? `Beli ${o.price}` : "Pakai"}</button>
         <button className="category-chip" onClick={cancel}>Batal</button>
