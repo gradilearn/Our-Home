@@ -240,6 +240,21 @@ export class LivingRoom extends Phaser.Scene {
     if (item) art?.setTexture(textureOf(item.type, id)).clearTint();
   }
 
+  previewTint(tint: number) {
+    const item = this.state.items.find(i => i.id === this.selected);
+    const art = this.boxes.find(b => b.getData("itemId") === this.selected)?.getByName("art") as Phaser.GameObjects.Image | undefined;
+    if (item) art?.setTint(tint);
+  }
+
+  buyTint(tint: number) {
+    if (!this.state.items.some(i => i.id === this.selected)) return false;
+    this.commit(s => {
+      const item = s.items.find(i => i.id === this.selected);
+      if (item) item.tint = tint;
+    });
+    return true;
+  }
+
   cancelPreview() {
     if (!this.wallLayer?.active) return;
     this.paint("wall", this.state.look.wallId);
