@@ -148,7 +148,11 @@ export class LivingRoom extends Phaser.Scene {
       if (!this.mode.decor) return box;
       box.setInteractive({ draggable: this.mode.tool === "move" });
       let moved = false;
-      box.on("pointerdown", () => { this.selected = item.id; this.emit(); });
+      box.on("pointerdown", () => {
+        this.selected = item.id;
+        this.emit();
+        this.time.delayedCall(0, () => this.draw());
+      });
       box.on("drag", (_: unknown, x: number, y: number) => {
         const snap = (v: number) => (this.mode.snap ? Math.round(v / 20) * 20 : v);
         moved = true;
