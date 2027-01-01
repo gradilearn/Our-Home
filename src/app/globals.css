@@ -43,3 +43,15 @@ button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .wall-choice span { width:15px;height:15px;border-radius:50%;border:1px solid #d4bda5; }.wall-choice span.cream { background:#f3dfbd; }.wall-choice span.pink { background:#e9b8c0; }.wall-choice:has(.cream) { background:#fffaf0; }.wall-choice:has(.pink) { background:#fff3f4; }
 .toast-message { position:absolute;left:50%;top:18%;z-index:40;transform:translateX(-50%);border:1px solid #fff;background:#fffaf1ee;border-radius:999px;padding:10px 17px;color:#78573e;font-size:12px;font-weight:900;box-shadow:0 7px 25px #49352225;animation:toast-in .2s ease-out;white-space:nowrap; }
 @keyframes toast-in { from {opacity:0;transform:translate(-50%,8px)} to {opacity:1;transform:translate(-50%,0)} }
+
+/* ===== Mode horizontal di HP ===== */
+@media (orientation: landscape) and (max-height: 540px) {
+  .bottom-dock { position: fixed; right: max(6px, env(safe-area-inset-right)); top: 50%; transform: translateY(-50%); z-index: 15; flex-direction: column; width: 70px; margin: 0; }
+  .editor-toolbar { position: fixed; left: 6px; right: 90px; bottom: 6px; top: auto; flex-direction: row; }
+  .shop-panel { top: 8px !important; bottom: 8px !important; right: 84px !important; left: auto !important; width: 300px !important; max-height: none !important; }
+  .settings-screen { justify-content: flex-start; overflow-y: auto; }
+}
+/* Minta HP diputar saat masih tegak */
+@media (orientation: portrait) and (pointer: coarse) and (max-width: 600px) {
+  .game-shell::after { content: "🔄 Putar HP ke posisi horizontal"; position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; text-align: center; font-weight: 800; color: #654a36; background: #fff4df; }
+}
